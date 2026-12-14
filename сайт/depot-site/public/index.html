@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вагонное депо</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111c27'/%3E%3Crect x='5' y='10' width='22' height='10' rx='2' fill='%23f2a20c'/%3E%3Ccircle cx='11' cy='23' r='2.5' fill='%23fff'/%3E%3Ccircle cx='21' cy='23' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ Заставка при входе на сайт ============ -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="train" aria-hidden="true">
+      <svg viewBox="0 0 600 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- вагоны -->
+        <g fill="#3c5a74">
+          <rect x="10" y="34" width="120" height="42" rx="4"/>
+          <rect x="140" y="34" width="120" height="42" rx="4"/>
+          <rect x="270" y="34" width="120" height="42" rx="4"/>
+        </g>
+        <g stroke="#2a4157" stroke-width="3">
+          <path d="M40 34v42M70 34v42M100 34v42M170 34v42M200 34v42M230 34v42M300 34v42M330 34v42M360 34v42"/>
+        </g>
+        <g fill="#2a4157"><rect x="10" y="30" width="120" height="6" rx="2"/><rect x="140" y="30" width="120" height="6" rx="2"/><rect x="270" y="30" width="120" height="6" rx="2"/></g>
+        <!-- сцепки -->
+        <g stroke="#9fb0c0" stroke-width="4"><path d="M130 70h10M260 70h10M390 70h12"/></g>
+        <!-- локомотив -->
+        <rect x="402" y="36" width="122" height="40" rx="5" fill="#e8950a"/>
+        <rect x="402" y="20" width="46" height="22" rx="4" fill="#c97d06"/>
+        <rect x="412" y="26" width="26" height="10" rx="2" fill="#bfe3f5"/>
+        <rect x="480" y="22" width="13" height="16" rx="2" fill="#2b3a49"/>
+        <rect x="518" y="46" width="16" height="30" rx="4" fill="#c97d06"/>
+        <circle cx="538" cy="54" r="15" fill="#fff7c2" opacity=".25"/>
+        <circle cx="536" cy="54" r="4" fill="#fff7c2"/>
+        <rect x="402" y="62" width="122" height="5" fill="#2b3a49" opacity=".35"/>
+        <!-- колёса -->
+        <g class="wheels" fill="#0b141d" stroke="#9fb0c0" stroke-width="2">
+          <g class="w"><circle cx="35" cy="84" r="9"/><path d="M35 77v14"/></g>
+          <g class="w"><circle cx="105" cy="84" r="9"/><path d="M105 77v14"/></g>
+          <g class="w"><circle cx="165" cy="84" r="9"/><path d="M165 77v14"/></g>
+          <g class="w"><circle cx="235" cy="84" r="9"/><path d="M235 77v14"/></g>
+          <g class="w"><circle cx="295" cy="84" r="9"/><path d="M295 77v14"/></g>
+          <g class="w"><circle cx="365" cy="84" r="9"/><path d="M365 77v14"/></g>
+          <g class="w"><circle cx="430" cy="84" r="9"/><path d="M430 77v14"/></g>
+          <g class="w"><circle cx="500" cy="84" r="9"/><path d="M500 77v14"/></g>
+        </g>
+      </svg>
+      <div class="rails"><div class="sleepers"></div></div>
+    </div>
+    <h1 class="splash-title" id="splashTitle" aria-label="Вагонное депо"></h1>
+    <p class="splash-sub">Учёт ремонта подвижного состава</p>
+    <div class="bar"><i></i></div>
+    <p class="splash-status">Загрузка…</p>
+  </div>
+</div>
+
+<!-- ============ Вход ============ -->
+<main id="loginView" class="login hidden">
+  <section class="login-card">
+    <div class="brand brand-lg">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" class="ico"><use href="#i-wagon"/></svg></span>
+      <div><b>Вагонное депо</b><small>Система учёта ремонтов</small></div>
+    </div>
+    <h2>Вход в систему</h2>
+    <p class="muted">Введите логин и пароль пользователя MySQL. Доступные действия зависят от его прав.</p>
+    <form id="loginForm" autocomplete="off">
+      <label class="field"><span>Имя пользователя</span>
+        <input name="user" id="loginUser" required placeholder="depot_admin" autofocus></label>
+      <label class="field"><span>Пароль</span>
+        <input name="password" id="loginPass" type="password" placeholder="••••••••"></label>
+      <div id="loginError" class="banner banner-error hidden"></div>
+      <button class="btn btn-primary btn-block" type="submit">Войти</button>
+    </form>
+    <div class="quick">
+      <span class="muted">Быстрый вход:</span>
+      <button type="button" class="chip" data-u="depot_admin" data-p="Admin_2026!">Администратор</button>
+      <button type="button" class="chip" data-u="depot_master" data-p="Master_2026!">Мастер</button>
+      <button type="button" class="chip" data-u="depot_inspector" data-p="Inspector_2026!">Инспектор</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Приложение ============ -->
+<div id="appView" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" class="ico"><use href="#i-wagon"/></svg></span>
+      <div><b>Вагонное депо</b><small>Учёт ремонтов</small></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-user">
+      <div class="avatar" id="avatar">A</div>
+      <div class="who"><b id="userName">—</b><small id="userRole">—</small></div>
+      <button class="icon-btn light" id="logoutBtn" title="Выйти"><svg viewBox="0 0 24 24" class="ico"><use href="#i-logout"/></svg></button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Меню"><svg viewBox="0 0 24 24" class="ico"><use href="#i-menu"/></svg></button>
+      <div><h1 id="pageTitle">Обзор</h1><p id="pageSub" class="muted"></p></div>
+    </header>
+    <section id="content" class="content"></section>
+  </div>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<!-- ============ Иконки ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+    <symbol id="i-wagon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="11" rx="2"/><path d="M2 11h20"/><circle cx="7" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/></symbol>
+    <symbol id="i-repair" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3c2 .7 3.5 2.6 3.5 5.7"/></symbol>
+    <symbol id="i-depot" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 17c.5-2 2-3 3.5-3s3 1 3.5 3M15 9h4M15 13h4"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l5 4-5 4M20 12H9"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-empty" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M8 14h4"/></symbol>
+  </defs>
+</svg>
+
+<script src="app.js"></script>
+</body>
+</html>
